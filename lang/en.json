@@ -143,10 +143,35 @@
     "Settings": {
       "Menu": {
         "Name": "Outrider's Cantrips",
-        "Label": "Configure Features",
-        "Hint": "Turn the module's features on or off, grouped by category.",
+        "Label": "Open Settings Panel",
+        "Hint": "Turn the module's features on or off, by class and homebrew.",
         "Title": "Outrider's Cantrips",
-        "Save": "Save Changes"
+        "Save": "Save Changes",
+        "Reset": "Reset to default: {value}",
+        "ResetAll": "Reset Defaults",
+        "ResetAllHint": "Every field in this window back to its default. Nothing is stored until you save.",
+        "On": "on",
+        "Off": "off",
+        "Search": "Search settings",
+        "Saved": "Settings saved.",
+        "Macros": "Macros",
+        "MacrosHint": "Open the Macros sidebar at this module's folder",
+        "TourTitle": "Cantrips macros",
+        "TourText": "This module's macros are in this folder. Click one to open it, then click Execute Macro to run it. Or drag it to your hotbar to run it from there with one click.",
+        "BlastControl": "Blast Control",
+        "BlastControlHint": "Elemental Blast's action cost and damage types, with a Blast! button. Run it from this module's macro folder with your kineticist's token selected.",
+        "Outpost": "Outpost",
+        "OutpostHint": "More Outrider modules and tools (opens in your browser)"
+      },
+      "Classes": {
+        "Bard": "Bard",
+        "Kineticist": "Kineticist",
+        "Psychic": "Psychic",
+        "Witch": "Witch"
+      },
+      "Kineticist": {
+        "Category": "Kineticist",
+        "CategoryHint": "Tools for the Kineticist's Elemental Blast. Nothing to configure here."
       },
       "Categories": {
         "Qol": {

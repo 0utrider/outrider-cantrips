@@ -1,47 +1,318 @@
 /* Outrider's Cantrips */
 
-/* Settings menu (scripts/apps/settings-menu.js) */
-.outrider-cantrips-settings .outrider-cantrips-categories {
+/* Settings window (scripts/apps/settings-menu.js), laid out like the other Outrider modules. Prefix ocn-. */
+.ocn-settings {
+  --ocn-brand: #7000d6;
+  --ocn-brand-hover: #8f00ff;
+  --ocn-ink: color-mix(in srgb, var(--ocn-brand) 45%, var(--color-text-primary, #e8e2d6));
+  --ocn-line: color-mix(in srgb, var(--ocn-brand) 35%, transparent);
+  --ocn-scroll: color-mix(in srgb, color-mix(in srgb, var(--ocn-brand) 18%, var(--color-text-secondary, #9a98a4)) 55%, transparent);
+  --ocn-scroll-hover: color-mix(in srgb, color-mix(in srgb, var(--ocn-brand) 24%, var(--color-text-secondary, #9a98a4)) 80%, transparent);
+}
+.ocn-settings .window-content {
+  padding: 0;
+}
+.ocn-set-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.ocn-set-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ocn-line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ocn-brand) 28%, transparent), transparent 70%);
+}
+.ocn-set-logo {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--ocn-brand-hover), 0 0 10px color-mix(in srgb, var(--ocn-brand-hover) 45%, transparent);
+  flex: none;
+}
+.ocn-set-search {
+  flex: 0 0 210px;
+  height: 30px;
+}
+.ocn-set-search:focus {
+  border-color: var(--ocn-brand-hover);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ocn-brand-hover) 50%, transparent);
+  outline: none;
+}
+.ocn-set-body {
   display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: 1rem;
   min-height: 0;
-  overflow-y: auto;
-  padding-right: 0.5rem;
 }
-
-.outrider-cantrips-settings fieldset {
-  border-color: #7000d6;
+.ocn-set-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 170px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--ocn-line);
 }
-
-.outrider-cantrips-settings fieldset > legend {
-  font-weight: bold;
+.ocn-set-tab {
+  justify-content: flex-start;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  text-align: left;
+  --button-background-color: transparent;
+  --button-border-color: transparent;
 }
-
-.outrider-cantrips-settings fieldset > p.hint {
-  margin: 0 0 0.5rem;
+.ocn-set-tab i {
+  width: 16px;
+  text-align: center;
+  color: var(--ocn-ink);
 }
-
-/* A group inside a category: the same frame, fainter, so the category still reads as the outer box. */
-.outrider-cantrips-settings fieldset.outrider-cantrips-group {
-  border-color: color-mix(in srgb, #7000d6 45%, transparent);
-  margin-top: 0.5rem;
+.ocn-set-tab:hover {
+  --button-hover-background-color: color-mix(in srgb, var(--ocn-brand) 25%, transparent);
+  --button-hover-border-color: color-mix(in srgb, var(--ocn-brand) 60%, transparent);
 }
-
-/* Checkbox rows: give the label the width, keep the box on the right. */
-.outrider-cantrips-settings .form-group > label {
-  flex: 5;
+.ocn-set-tab.active {
+  --button-background-color: var(--ocn-brand);
+  --button-border-color: var(--ocn-brand-hover);
+  --button-text-color: #fff;
+  --button-hover-background-color: var(--ocn-brand-hover);
+  --button-hover-text-color: #fff;
+  font-weight: 600;
 }
-
-.outrider-cantrips-settings .form-group > .form-fields {
+.ocn-set-tab.active i {
+  color: #fff;
+}
+.ocn-set-panels {
   flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 6px 14px 12px;
+  /* A thin, quiet scrollbar: a grey with a hint of the brand violet, well under the active tab and hover tints. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ocn-scroll) transparent;
+}
+.ocn-set-panels:hover {
+  scrollbar-color: var(--ocn-scroll-hover) transparent;
+}
+.ocn-set-panel {
+  display: none;
+}
+.ocn-set-panel.active {
+  display: block;
+}
+.ocn-set-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ocn-line);
+}
+.ocn-set-panel-head h3 {
+  margin: 0;
+  border: none;
+  font-size: var(--font-size-12, 12px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ocn-ink);
+}
+.ocn-set-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 10px 2px 10px 10px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--ocn-brand) 18%, transparent);
+}
+.ocn-set-row:hover {
+  border-left-color: color-mix(in srgb, var(--ocn-brand) 70%, transparent);
+  background: color-mix(in srgb, var(--ocn-brand) 7%, transparent);
+}
+.ocn-set-text strong {
+  font-size: var(--font-size-14, 14px);
+}
+.ocn-set-text p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.ocn-set-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ocn-set-controls select {
+  min-width: 160px;
+}
+
+/* On/off switch in brand purple. */
+.ocn-set-toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex: none;
+}
+.ocn-set-toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.ocn-set-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text-secondary, #888) 35%, transparent);
+  transition: background-color 120ms;
+}
+.ocn-set-slider::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2ecff;
+  transition: transform 120ms;
+}
+.ocn-set-toggle input:checked + .ocn-set-slider {
+  background: var(--ocn-brand);
+  box-shadow: 0 0 0 1px var(--ocn-brand-hover);
+}
+.ocn-set-toggle input:checked + .ocn-set-slider::after {
+  transform: translateX(18px);
+}
+.ocn-set-toggle input:disabled {
+  cursor: not-allowed;
+}
+.ocn-set-toggle input:focus-visible + .ocn-set-slider {
+  outline: 2px solid var(--ocn-brand-hover);
+  outline-offset: 2px;
+}
+
+/* Search shows matching rows from every tab. */
+.ocn-settings.ocn-searching .ocn-set-panel.has-match {
+  display: block;
+}
+.ocn-settings.ocn-searching .ocn-set-panel:not(.has-match) {
+  display: none;
+}
+.ocn-settings.ocn-searching .ocn-set-tab.active {
+  --button-background-color: transparent;
+  --button-text-color: var(--color-text-primary);
+  font-weight: normal;
+}
+.ocn-set-row[hidden] {
+  display: none;
+}
+
+/* A field changed since the window opened: a 3px inset brand bar and a small "(changed)" after the label. */
+.ocn-set-row.is-changed {
+  box-shadow: inset 3px 0 0 var(--ocn-brand);
+}
+.ocn-set-row.is-changed .ocn-set-text strong::after {
+  content: " (changed)";
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--ocn-ink);
+}
+.ocn-set-reset-field {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+}
+.ocn-set-reset-field:disabled {
+  opacity: 0.35;
+}
+
+.ocn-set-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ocn-line);
+}
+/* Links to other windows and pages at the left, Reset and Save at the right; each group wraps whole. */
+.ocn-set-links,
+.ocn-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ocn-set-actions {
+  margin-left: auto;
   justify-content: flex-end;
 }
+.ocn-set-footer button {
+  flex: none;
+  width: auto;
+  padding: 0 12px;
+}
+.ocn-set-footer .ocn-set-link {
+  --button-border-color: var(--ocn-brand-hover);
+  --button-hover-background-color: color-mix(in srgb, var(--ocn-brand) 30%, transparent);
+}
 
-/* A drop-down needs room for its longest option. */
-.outrider-cantrips-settings .form-group > .form-fields:has(select) {
-  flex: 3;
+.ocn-set-footer button img {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  flex: none;
+}
+
+.ocn-set-panel-note {
+  margin: 0 0 4px;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.ocn-set-nav h4 {
+  margin: 4px 2px 0;
+  border: none;
+  font-family: inherit;
+  font-size: var(--font-size-10, 10px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.ocn-set-nav hr {
+  width: 100%;
+  margin: 4px 0;
+  border-color: var(--ocn-line);
+}
+.ocn-set-group > h4 {
+  margin: 14px 0 2px;
+  font-family: inherit;
+  font-size: var(--font-size-14, 14px);
+  padding: 0 0 4px 10px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--ocn-line);
+  color: var(--ocn-ink);
+}
+.ocn-set-group[hidden],
+.ocn-set-row.is-unused {
+  display: none;
+}
+
+/* The module icon on the settings button in Configure Settings. */
+i.ocn-menu-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: url("../assets/outrider-cantrips.webp") center / contain no-repeat;
 }
 
 /* Encore prompt (scripts/features/encore.js): a DC is two digits, so the label gets the room. */

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Part of Outrider's Pathfinder Tools](https://img.shields.io/badge/Part%20of-Outrider%27s%20Pathfinder%20Tools-7000d6?style=for-the-badge)](https://github.com/0utrider/pathfinder)
+[![Part of Outrider's Outpost](https://img.shields.io/badge/Part%20of-Outrider%27s%20Outpost-7000d6?style=for-the-badge)](https://0utrider.github.io/outpost/)
 [![Available on Foundry Package Browser](https://img.shields.io/badge/Foundry-Package%20Page-7000d6?style=for-the-badge)](https://foundryvtt.com/packages/outrider-cantrips)
 
 </div>
@@ -10,11 +10,14 @@
 Suite of RAW-compatible Quality of Life modifications for Pathfinder 2 (PF2e) and Starfinder 2
 (SF2e) Cantrips and cantrip-like abilities, with a growing set of *optional* Homebrew house
 rules. All for use within [Foundry VTT](https://foundryvtt.com/), part of the
-[Outrider's Pathfinder Tools](https://0utrider.github.io/pathfinder/) collection.
+[Outrider's Outpost](https://0utrider.github.io/outpost/) collection.
 
 <p align="center"><img src="docs/demo-amp.webp" alt="A Psychic's Daze cantrip, amped and under Cantrip Mastery, showing the module's Amp and Mastery callouts and tags on the chat card" width="180"></p>
 
-All settings live in **Configure Settings -> Outrider's Cantrips**, grouped by category.
+All settings live in the module's own panel: **Game Settings -> Configure Settings -> Outrider's Cantrips ->
+Open Settings Panel**, with a tab per class plus Homebrew, and a search box. Each setting has its own reset button,
+**Reset Defaults** resets them all, and nothing is stored until you save. The **Macros** button opens the module's
+macro folder.
 
 ## Quality of Life
 
@@ -28,9 +31,9 @@ Class-specific options only show in their respective game system's Settings.
 ## Contents
 
 - Four compendiums: Feats (PF2e), Feats (SF2e), Macros (PF2e), Spells (PF2e).
-- Compendium content and the module's macros both sit in the shared "Outrider's Mods" folder
-  alongside every other Outrider module - macros are also synced into the Macros sidebar tab
-  directly, not just reachable by browsing the compendium.
+- The compendiums sit in the shared "Outrider's Mods" folder alongside every other Outrider
+  module. The macros are also synced into the Macros sidebar tab, under
+  "Outrider's Mods / Cantrips".
 
 ## Features
 
@@ -57,7 +60,7 @@ Each feature's chat cards get a small colored callout and tag, in a palette chos
 
 ## Roadmap
 
-SF2e-native Quality of Life automation is being scoped for 1.1.0: Technomancer's Overclock Gear
+SF2e-native Quality of Life automation is being scoped for a later release: Technomancer's Overclock Gear
 and Jailbreak Spell, and Witchwarper's Spellsurge Ammo, are the current candidates. PF2e's Bard,
 Psychic, Witch, and Kineticist have no SF2e equivalent, so this is new automation built for
 Starfinder's own classes, not a port.

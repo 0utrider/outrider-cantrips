@@ -1,4 +1,4 @@
-import { DATA_ID, PACKAGE_ID, extendApi, prodActive } from "./constants.js";
+import { DATA_ID, MACRO_FOLDER, PACKAGE_ID, extendApi, prodActive } from "./constants.js";
 import { registerSettings } from "./settings.js";
 import { activeFeatures } from "./features/index.js";
 import { macrosNeedSync, packsNeedPlacement, supported, syncModuleMacros, syncModulePacks } from "./lib/outrider-mods.js";
@@ -38,7 +38,7 @@ async function alignFlags() {
 async function syncWorldContent() {
   await alignFlags(); // before the helper looks for the macros it made, so none is made twice
   await syncModulePacks(PACKAGE_ID, { folderNames: [] });
-  await syncModuleMacros(PACKAGE_ID);
+  await syncModuleMacros(PACKAGE_ID, { folder: MACRO_FOLDER });
   await alignFlags();
 }
 
@@ -66,7 +66,7 @@ Hooks.once("ready", async () => {
   await alignFlags().catch((err) => console.warn(`${PACKAGE_ID} | could not align the synced macro flags`, err));
   const version = game.modules.get(PACKAGE_ID).version;
   const updated = game.settings.get(DATA_ID, "syncedVersion") !== version;
-  if (!updated && !packsNeedPlacement(PACKAGE_ID) && !macrosNeedSync(PACKAGE_ID)) return;
+  if (!updated && !packsNeedPlacement(PACKAGE_ID) && !macrosNeedSync(PACKAGE_ID, { folder: MACRO_FOLDER })) return;
 
   try {
     await syncWorldContent();

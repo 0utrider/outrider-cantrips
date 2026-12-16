@@ -29,3 +29,6 @@ export const PACK_IDS = {
   macros: `${PACKAGE_ID}.outrider-cantrips-macros`,
   spells: `${PACKAGE_ID}.outrider-cantrips-spells`,
 };
+
+/** This module's subfolder of "Outrider's Mods" in the Macros sidebar. */
+export const MACRO_FOLDER = { id: "ocnModsMacroFldr", name: "Cantrips" };

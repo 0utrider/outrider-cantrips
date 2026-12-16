@@ -25,7 +25,7 @@ export function registerSettings() {
     name: `${I18N_ROOT}.Settings.Menu.Name`,
     label: `${I18N_ROOT}.Settings.Menu.Label`,
     hint: `${I18N_ROOT}.Settings.Menu.Hint`,
-    icon: "fa-solid fa-wand-sparkles",
+    icon: "ocn-menu-icon", // the module icon, drawn by styles/main.css
     type: CantripsSettingsMenu,
     restricted: true,
   });
