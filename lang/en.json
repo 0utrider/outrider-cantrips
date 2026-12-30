@@ -142,26 +142,7 @@
     },
     "Settings": {
       "Menu": {
-        "Name": "Outrider's Cantrips",
-        "Label": "Open Settings Panel",
-        "Hint": "Turn the module's features on or off, by class and homebrew.",
-        "Title": "Outrider's Cantrips",
-        "Save": "Save Changes",
-        "Reset": "Reset to default: {value}",
-        "ResetAll": "Reset Defaults",
-        "ResetAllHint": "Every field in this window back to its default. Nothing is stored until you save.",
-        "On": "on",
-        "Off": "off",
-        "Search": "Search settings",
-        "Saved": "Settings saved.",
-        "Macros": "Macros",
-        "MacrosHint": "Open the Macros sidebar at this module's folder",
-        "TourTitle": "Cantrips macros",
-        "TourText": "This module's macros are in this folder. Click one to open it, then click Execute Macro to run it. Or drag it to your hotbar to run it from there with one click.",
-        "BlastControl": "Blast Control",
-        "BlastControlHint": "Elemental Blast's action cost and damage types, with a Blast! button. Run it from this module's macro folder with your kineticist's token selected.",
-        "Outpost": "Outpost",
-        "OutpostHint": "More Outrider modules and tools (opens in your browser)"
+        "Name": "Outrider's Cantrips"
       },
       "Classes": {
         "Bard": "Bard",
@@ -171,13 +152,15 @@
       },
       "Kineticist": {
         "Category": "Kineticist",
-        "CategoryHint": "Tools for the Kineticist's Elemental Blast. Nothing to configure here."
+        "CategoryHint": "Tools for the Kineticist's Elemental Blast. Nothing to configure here.",
+        "BlastControl": {
+          "Name": "Blast Control",
+          "Hint": "A macro for Elemental Blast's action cost and damage types, with a Blast! button. Press Macros below to find it, then run it with your kineticist's token selected."
+        }
       },
       "Categories": {
-        "Qol": {
-          "Name": "Quality of Life",
-          "Hint": "Automation for specific classes that does not deviate from Rules as Written (RAW)."
-        }
+        "Qol": "Quality of Life",
+        "HouseRules": "House Rules"
       },
       "PsychicAmps": {
         "Category": "Psychic Amps",
@@ -200,7 +183,7 @@
         },
         "CardPalette": {
           "Name": "Amp card colors",
-          "Hint": "Palette for the callout and the Amp tag on an amped cantrip's chat card. Only shows with the option above on."
+          "Hint": "Palette for the callout and the Amp tag on an amped cantrip's chat card. Only used with the option above on."
         }
       },
       "Encore": {
@@ -220,7 +203,7 @@
         },
         "CardPalette": {
           "Name": "Encore card colors",
-          "Hint": "Palette for that callout and tag. Only shows with the option above on."
+          "Hint": "Palette for that callout and tag. Only used with the option above on."
         }
       },
       "FamiliarsEcho": {
@@ -244,7 +227,7 @@
         },
         "CardPalette": {
           "Name": "Familiar card colors",
-          "Hint": "Palette for that callout and tag. Only shows with the option above on."
+          "Hint": "Palette for that callout and tag. Only used with the option above on."
         }
       },
       "Homebrew": {

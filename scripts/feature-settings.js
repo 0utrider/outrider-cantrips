@@ -7,9 +7,7 @@ import { DATA_ID, I18N_ROOT } from "./constants.js";
  * group's heading at CANTRIPS.Settings.<Feature>.Groups.<Id>.
  *
  * Feature settings are registered hidden (config: false). They are edited in the
- * Outrider's Cantrips settings menu (scripts/apps/settings-menu.js), which lists
- * them grouped by feature, so the module shows one entry in Foundry's settings
- * list instead of a flat pile.
+ * Outpost Panel, which gets them as pages from scripts/settings-declaration.js.
  */
 export function featureSettings(featureId, i18nKey) {
   const fullKey = (key) => `${featureId}.${key}`;

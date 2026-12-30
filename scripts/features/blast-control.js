@@ -206,6 +206,46 @@ function resolveActor() {
   return actor ?? null;
 }
 
+/**
+ * Applies an action's self-effect and swaps the card's Apply Effect button for the system's own
+ * "was applied" line. This is what a click on that button does; the system has no function for it.
+ */
+async function applySelfEffect(actor, action, card) {
+  const effect = await fromUuid(action.system.selfEffect?.uuid ?? "");
+  if (!effect?.isOfType?.("effect")) return;
+  const token = actor.getActiveTokens(true, true)[0]?.uuid ?? null;
+  const source = foundry.utils.mergeObject(effect.toObject(), {
+    _id: null,
+    system: {
+      context: {
+        origin: {
+          actor: actor.uuid,
+          token,
+          item: action.uuid,
+          spellcasting: null,
+          rollOptions: action.getOriginData().rollOptions,
+        },
+        target: { actor: actor.uuid, token },
+        roll: null,
+      },
+      traits: { value: action.system.traits.value.filter((trait) => trait in effect.constructor.validTraits) },
+    },
+  });
+  await actor.createEmbeddedDocuments("Item", [source]);
+
+  const content = document.createElement("div");
+  content.innerHTML = card.content;
+  const button = content.querySelector(".message-buttons button[data-action=applyEffect]");
+  if (!button) return;
+  const applied = document.createElement("span");
+  applied.className = "effect-applied";
+  applied.innerHTML = F("PF2E.Item.Ability.SelfAppliedEffect.Applied", {
+    effect: effect.toAnchor({ attrs: { draggable: "true" } }).outerHTML,
+  });
+  button.replaceWith(applied);
+  await card.update({ content: content.innerHTML });
+}
+
 /** Kinetic Aura gate: offer Channel Elements, or bail. Resolves true once the aura is up. */
 async function ensureAura(actor) {
   if (hasAura(actor)) return true;
@@ -231,11 +271,9 @@ async function ensureAura(actor) {
     ui.notifications.warn(F(A("NoChannel"), { name: actor.name }));
     return false;
   }
-  // Same path as the sheet's Use button: posts the card and applies the self-effect.
-  await game.pf2e.rollItemMacro(channel.uuid);
-
-  // The effect lands asynchronously; give it a moment before handing off.
-  for (let i = 0; i < 20 && !hasAura(actor); i++) await new Promise((r) => setTimeout(r, 100));
+  // Same path as the sheet's Use button. It only posts the card, with a button to apply the effect.
+  const card = await game.pf2e.rollItemMacro(channel.uuid);
+  if (card && !hasAura(actor)) await applySelfEffect(actor, channel, card);
   return hasAura(actor);
 }
 

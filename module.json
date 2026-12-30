@@ -1,9 +1,9 @@
 {
   "id": "outrider-cantrips",
   "title": "Outrider's Cantrips",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "description": "<p>Suite of RAW-compatible Quality of Life modifications for Pathfinder 2 (PF2e) and Starfinder 2 (SF2e) Cantrips and cantrip-like abilities, with a growing set of <em>optional</em> Homebrew house rules. Part of the <a href=\"https://0utrider.github.io/outpost/\">Outrider's Outpost</a> collection.</p>",
@@ -97,6 +97,14 @@
         "id": "lib-wrapper",
         "type": "module",
         "compatibility": {}
+      }
+    ],
+    "recommends": [
+      {
+        "id": "outrider-outpost",
+        "type": "module",
+        "manifest": "https://github.com/0utrider/outpost/releases/latest/download/module.json",
+        "reason": "The settings panel: Cantrips settings are changed there"
       }
     ]
   },

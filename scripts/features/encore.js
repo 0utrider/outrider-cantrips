@@ -348,7 +348,6 @@ function markEncoreCard(message, html) {
 export const encore = {
   id: FEATURE_ID,
   i18nKey: "Encore",
-  category: "qol",
   defaultEnabled: true,
   settings: {
     prompt: {},

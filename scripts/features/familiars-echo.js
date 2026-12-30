@@ -206,11 +206,15 @@ async function promptAbility(actor, patron) {
     const uuid = button.form.elements.target.value;
     return { choice: choice?.value ?? null, choiceLabel: choice?.label ?? null, target: list.find((e) => e.uuid === uuid) };
   };
+  // The system's text can hold @UUID links, which a dialog does not turn into links by itself.
+  const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(patron.description, {
+    rollData: actor.getRollData(),
+  });
   const result = await foundry.applications.api.DialogV2.wait({
     classes: ["outrider-familiar-prompt"],
     window: { title: patron.title },
     position: { width: 460 },
-    content: `<p>${patron.description}</p>${picker}`,
+    content: `<p>${description}</p>${picker}`,
     buttons: [
       ...(choices ?? [null]).map((choice, index) => ({
         action: choice ? `choice-${index}` : "apply",
@@ -478,7 +482,6 @@ function markHexCard(message, html) {
 export const familiarsEcho = {
   id: FEATURE_ID,
   i18nKey: "FamiliarsEcho",
-  category: "qol",
   defaultEnabled: true,
   settings: {
     prompt: {},

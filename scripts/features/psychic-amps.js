@@ -174,7 +174,6 @@ function markAmpedCard(message, html) {
 export const psychicAmps = {
   id: FEATURE_ID,
   i18nKey: "PsychicAmps",
-  category: "qol",
   defaultEnabled: true,
   settings: {
     prompt: {},

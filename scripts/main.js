@@ -1,10 +1,23 @@
 import { DATA_ID, MACRO_FOLDER, PACKAGE_ID, extendApi, prodActive } from "./constants.js";
 import { registerSettings } from "./settings.js";
+import { declaration } from "./settings-declaration.js";
+import { connectOutpost } from "./lib/outpost-bridge.js";
 import { activeFeatures } from "./features/index.js";
 import { macrosNeedSync, packsNeedPlacement, supported, syncModuleMacros, syncModulePacks } from "./lib/outrider-mods.js";
 
+// At the top level: it adds its own `init` listener. "menu" is the key of the settings window this module had before.
+const openSettings = connectOutpost({
+  declaration,
+  packageId: PACKAGE_ID,
+  name: "Cantrips",
+  icon: "ocn-menu-icon", // the module icon, drawn by styles/main.css
+  gmOnly: true,
+  menuKey: "menu",
+});
+
 Hooks.once("init", () => {
   if (prodActive()) return;
+  extendApi({ openSettings });
   registerSettings();
   for (const feature of activeFeatures()) {
     try {
